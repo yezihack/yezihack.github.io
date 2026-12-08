@@ -39,7 +39,7 @@ music_auto: 1
 > docker search php
 
 ```sh 
-docker run --name  dev-phpfpm -v /d/local/nginx/www:/www  -d php:5.6-fpm
+docker run --name  dev- phpfpm -v /d/local/nginx/www:/www  -d php:5.6-fpm
 ```
 
 1. `/d/local/nginx/www` 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。

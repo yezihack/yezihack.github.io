@@ -90,9 +90,8 @@ llama serve --help
 
 ### 1.5.1. 可选模型
 
-- <https://huggingface.co/empero-ai/Qwythos-9B-v2-GGUF>
-- <https://huggingface.co/empero-ai/Qwen3.8-4B-Distill-GGUF/>
-- <https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF>
+- <https://huggingface.co/unsloth/Qwen3-0.6B-GGUF>
+- <https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF>
 
 也可以直接把模型文件放在 Google 网盘，挂载到 Colab 后用 `-m` 指定路径加载。
 
@@ -102,14 +101,23 @@ llama serve --help
 
 `llama serve -hf` 支持直接从 Hugging Face 拉取指定量化版本，无需手动下载：
 
-```sh
-# 0.6b
-llama cli -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL
-nohup llama serve -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL --alias tuned --port 9931 >> llama.log 2>&1 &
+0.6b
 
-# 4b
-llama cli -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M -ngl 999
-nohup llama serve -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M -ngl 999 --alias tuned --port 9931 >> llama.log 2>&1 &
+```sh
+llama cli -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL
+```
+
+```bash
+nohup llama serve -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL --alias tuned --port 9931 >> llama.log 2>&1 &
+```
+
+4b
+```bash
+llama cli -hf ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M -ngl 999
+```
+
+```bash
+nohup llama serve -hf ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M -ngl 999 --alias tuned --port 9931 >> llama.log 2>&1 &
 ```
 
 - `-hf 仓库:量化` : 在线拉取 GGUF 文件并缓存
@@ -156,6 +164,9 @@ sudo apt-get update && sudo apt-get install cloudflared
 
 ```sh
 cloudflared tunnel --url http://127.0.0.1:9931
+```
+
+```sh
 nohup cloudflared tunnel --url http://127.0.0.1:9931 >> cf.log 2>&1 &
 ```
 
