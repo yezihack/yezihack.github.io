@@ -30,7 +30,7 @@ Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂�
 用到的地址：
 
 - Colab：<https://colab.research.google.com/>
-- 网盘：<https://drive.google.com/drive/my-drive?hl=zh-cn>
+- 网盘：<https://drive.google.com/drive/my-drive>
 
 ---
 
@@ -49,7 +49,7 @@ Colab 单元格里用 `!` 前缀执行 Shell 命令，用 `%` 执行魔法命令
 先确认显卡、内存、磁盘和系统信息：
 
 ```sh
-!nvidia-smi && free -mh && df -h && cat /etc/os-release && curl -s cip.cc
+!nvidia-smi && free -mh && df -h && cat /etc/os-release && uname -a && curl -s cip.cc
 ```
 
 输出要点：
@@ -86,6 +86,8 @@ llama serve --help
 
 ## 1.5. 下载并运行模型
 
+- <https://huggingface.co>
+
 ### 1.5.1. 可选模型
 
 - <https://huggingface.co/empero-ai/Qwythos-9B-v2-GGUF>
@@ -94,12 +96,20 @@ llama serve --help
 
 也可以直接把模型文件放在 Google 网盘，挂载到 Colab 后用 `-m` 指定路径加载。
 
+网盘的路径：`/content/drive/MyDrive`
+
 ### 1.5.2. 启动服务
 
 `llama serve -hf` 支持直接从 Hugging Face 拉取指定量化版本，无需手动下载：
 
 ```sh
-nohup llama serve -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M --alias tuned --port 9931 >> llama-4b.log 2>&1 &
+# 0.6b
+llama cli -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL
+nohup llama serve -hf unsloth/Qwen3-0.6B-GGUF:UD-Q4_K_XL --alias tuned --port 9931 >> llama.log 2>&1 &
+
+# 4b
+llama cli -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M -ngl 999
+nohup llama serve -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M -ngl 999 --alias tuned --port 9931 >> llama.log 2>&1 &
 ```
 
 - `-hf 仓库:量化` : 在线拉取 GGUF 文件并缓存
@@ -112,7 +122,7 @@ nohup llama serve -hf empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M --alias tuned --p
 
 ```sh
 # 查看日志
-tail -f llama-4b.log
+tail -f llama.log
 
 # 杀掉 llama 进程
 ps -ef | grep 'llama' | grep -v grep | awk '{print $2}' | xargs kill
@@ -146,6 +156,7 @@ sudo apt-get update && sudo apt-get install cloudflared
 
 ```sh
 cloudflared tunnel --url http://127.0.0.1:9931
+nohup cloudflared tunnel --url http://127.0.0.1:9931 >> cf.log 2>&1 &
 ```
 
 输出类似：
@@ -207,19 +218,6 @@ ps -ef | grep 'cloudflared' | grep -v grep
 ps -ef | grep 'cloudflared' | grep -v grep | awk '{print $2}' | xargs kill
 ```
 
-隧道配置示例（`~/.cloudflared/config.yml`）：
-
-```yaml
-tunnel: <你的隧道 UUID>
-credentials-file: /root/.cloudflared/<隧道 UUID>.json
-ingress:
-  - hostname: llm.example.com
-    service: http://127.0.0.1:9931
-  - service: http_status:404
-```
-
-DNS 记录会自动生成一条 CNAME，指向 `<隧道 UUID>.cfargotunnel.com`。
-
 ---
 
 ## 1.9. 连接本地 Agent
@@ -278,9 +276,20 @@ curl https://llm.example.com/v1/chat/completions \
 
 - 实现一个贪吃蛇游戏
 
+## 1.11. 安装软件
+
+- <https://github.com/yezihack/zipic>
+
+```sh
+wget https://github.com/yezihack/zipic/releases/download/v0.1.2/zipic-v0.1.2-linux-amd64.tar.gz
+tar -zxvf zipic-v0.1.2-linux-amd64.tar.gz
+cd zipic-v0.1.2-linux-amd64
+nohup ./zipic -p 8002 >> zipic.log 2>&1 &
+```
+
 ---
 
-## 1.11. 小结
+## 1.12. 小结
 
 | 方案 | 优点 | 缺点 |
 | --- | --- | --- |
@@ -291,7 +300,7 @@ curl https://llm.example.com/v1/chat/completions \
 
 ---
 
-## 1.12. 参考
+## 1.13. 参考
 
 - Colab：<https://colab.research.google.com/>
 - llama.cpp 安装：<https://llama.app/>
