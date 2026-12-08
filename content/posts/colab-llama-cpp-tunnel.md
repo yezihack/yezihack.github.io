@@ -70,7 +70,7 @@ Colab 单元格里用 `!` 前缀执行 Shell 命令，用 `%` 执行魔法命令
 官方一键安装脚本：
 
 ```sh
-curl -LsSf https://llama.app/install.sh | sh && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile && source ~/.bash_profile
+curl -LsSf https://llama.app/install.sh | FORCE_UPDATE=1 sh && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile && source ~/.bash_profile
 ```
 
 验证：
@@ -296,6 +296,14 @@ wget https://github.com/yezihack/zipic/releases/download/v0.1.2/zipic-v0.1.2-lin
 tar -zxvf zipic-v0.1.2-linux-amd64.tar.gz
 cd zipic-v0.1.2-linux-amd64
 nohup ./zipic -p 8002 >> zipic.log 2>&1 &
+```
+
+```sh
+cloudflared tunnel --url http://127.0.0.1:8002
+```
+
+```sh
+nohup cloudflared tunnel --url http://127.0.0.1:8002 >> cf.log 2>&1 &
 ```
 
 ---
