@@ -16,6 +16,7 @@ reward: true
 - 运行最近最火的模型：`Qwen4-35B-A3B-GGUF` Colab 最大速度能达到近 50 tk/s
 
 ---
+
 ## 1.1. 整体思路
 
 Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂、没有公网 IP。解决思路分三步：
@@ -340,7 +341,13 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 服务搭好后，用三个问题快速验证模型的逻辑、创作和代码能力。
 
-### 1.10.1. FPS
+### 1.10.1. 鹈鹕骑自行车
+
+```txt
+请制作一个可直接保存为 pelican-bike.html 并离线打开的单文件 HTML，使用内嵌 SVG 绘制鹈鹕骑自行车的 2D 循环动画。画面要能辨认鹈鹕与自行车，并让车轮转动、脚踏和骑行姿态连贯，背景保持简洁。请用原生 HTML、CSS 与 SVG 实现，不引用外部图片、字体或程序库，最后给出完整可运行的 HTML 源码，不省略内容。
+```
+
+### 1.10.2. FPS 射击游戏
 
 ```txt
 你是一名资深 Three.js 游戏开发工程师。
@@ -375,7 +382,7 @@ curl https://ai.baili.cc/v1/chat/completions \
 直接输出完整 HTML 代码，不要省略任何部分。
 ```
 
-### 3D 太阳系模拟器
+### 1.10.3. 3D 太阳系模拟器
 
 ```txt
 使用 Three.js 开发一个交互式 3D 太阳系模拟器。
@@ -403,7 +410,7 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 ---
 
-## 1.12. 小结
+## 1.11. 小结
 
 | 方案 | 优点 | 缺点 |
 | --- | --- | --- |
@@ -414,7 +421,7 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 ---
 
-## 1.13. 参考
+## 1.12. 参考
 
 - Colab：<https://colab.research.google.com/>
 - llama.cpp 安装：<https://llama.app/>
