@@ -32,10 +32,15 @@ name = "百里江山"
     uglyURLs = true
 
     menu = [
-        {Name = "Posts", URL = "/posts/", HasChildren = false},
-        {Name = "Categories", URL = "/categories/", HasChildren = false},
-        {Name = "Tags", URL = "/tags/", HasChildren = false},
-        {Name = "Bookmark", URL = "/bookmark/", HasChildren = false},
+        # {Name = "Home", URL = "/", HasChildren = false},
+        # {Name = "Posts", URL = "/posts/", HasChildren = false},
+        # {Name = "Categories", URL = "/categories/", HasChildren = false},
+        # {Name = "Tags", URL = "/tags/", HasChildren = false},
+        # {Name = "Bookmark", URL = "/bookmark/", HasChildren = false},
+        {Name = "主页", URL = "/"},
+        {Name = "列表", URL = "/posts/"},
+        {Name = "分类", URL = "/categories/"},
+        {Name = "标签", URL = "/tags/"},
     ]
     # {Name = "Posts", URL = "/posts/", Pre = "Recent", HasChildren = true, Limit = 5},
 
