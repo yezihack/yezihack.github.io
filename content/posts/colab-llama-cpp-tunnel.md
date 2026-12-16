@@ -15,6 +15,7 @@ reward: true
 
 - 运行最近最火的模型：`Qwen4-35B-A3B-GGUF` Colab 最大速度能达到近 50 tk/s
 
+![20261211114208](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261211114208.png)
 ---
 
 ## 1.1. 整体思路
@@ -149,6 +150,16 @@ llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S -fa on -ctk q8_0 -ctv q8_0 
 
 # 49.70 tk/s
 llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S -fa on -ctk q8_0 -ctv q8_0 --fit on --spec-type draft-mtp --spec-draft-n-max 1 --alias qwen4-35b --port 9931 -lv 4
+```
+
+```sh
+# 推荐
+nohup llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S \
+  -fa on -ctk q8_0 -ctv q8_0 \
+  --fit on \
+  --spec-type draft-mtp --spec-draft-n-max 1 \
+  --alias qwen4-35b \
+  --port 9931 -lv 4 >> llama.log 2>&1 &
 ```
 
 参数说明：
@@ -345,41 +356,6 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 ```txt
 请制作一个可直接保存为 pelican-bike.html 并离线打开的单文件 HTML，使用内嵌 SVG 绘制鹈鹕骑自行车的 2D 循环动画。画面要能辨认鹈鹕与自行车，并让车轮转动、脚踏和骑行姿态连贯，背景保持简洁。请用原生 HTML、CSS 与 SVG 实现，不引用外部图片、字体或程序库，最后给出完整可运行的 HTML 源码，不省略内容。
-```
-
-### 1.10.2. FPS 射击游戏
-
-```txt
-你是一名资深 Three.js 游戏开发工程师。
-
-使用 Three.js 开发一个完整的第一人称 FPS 射击游戏。
-
-要求：
-1. 使用 Three.js 创建真实的 3D 场景。
-2. 第一人称视角，WASD 移动，鼠标控制视角。
-3. 鼠标左键射击，带有枪口闪光和射击反馈。
-4. 场景中生成多个敌人，敌人能够主动追踪玩家。
-5. 子弹命中敌人后产生粒子效果，敌人死亡后消失。
-6. 玩家具有生命值，受到攻击会扣血。
-7. 击杀敌人获得分数。
-8. 敌人持续刷新，难度逐渐增加。
-9. 添加开始游戏、暂停、游戏结束和重新开始功能。
-10. 添加准星、生命值、弹药量和分数 HUD。
-
-视觉要求：
-- 科幻风格的 3D 战场。
-- 合理的灯光、阴影和材质。
-- UI 使用现代游戏 HUD 风格。
-
-技术要求：
-- 使用 HTML、CSS、JavaScript 和 Three.js。
-- 所有代码放在一个 index.html 中。
-- 使用 CDN 加载 Three.js。
-- 不允许伪造交互功能。
-- 不允许使用静态图片代替 3D 场景。
-- 确保代码可以直接运行。
-
-直接输出完整 HTML 代码，不要省略任何部分。
 ```
 
 ### 1.10.3. 3D 太阳系模拟器
